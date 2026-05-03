@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservation - Azura Travel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+</head>
+<body>
+  <header class="hero reservation-hero">
+    <nav class="nav container">
+      <h1 class="logo">Azura Travel</h1>
+      <ul class="menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#hotels">Hotels</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-content container">
+      <p class="tag">Reservation Premium</p>
+      <h2>Finalisez votre voyage en 2 minutes</h2>
+      <p class="subtitle">Remplissez le formulaire et recevez une confirmation rapide par notre equipe.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section container booking-section">
+      <div class="booking-layout">
+        <aside class="booking-card booking-card-info" aria-label="Avantages reservation">
+          <h3>Pourquoi reserver avec nous</h3>
+          <ul class="booking-benefits">
+            <li><i class="fa-solid fa-bolt" aria-hidden="true"></i> Reponse sous 30 minutes</li>
+            <li><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Paiement 100% securise</li>
+            <li><i class="fa-solid fa-headset" aria-hidden="true"></i> Assistance 7j/7 en Tunisie</li>
+            <li><i class="fa-solid fa-suitcase-rolling" aria-hidden="true"></i> Offres hotel + vol negociees</li>
+          </ul>
+        </aside>
+
+        <form id="reservationForm" class="form booking-card booking-form" action="submit.php" method="POST" novalidate>
+          <input type="hidden" name="formType" value="reservation">
+          <div aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;">
+            <label for="website">Site web</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="csrfToken" value="">
+
+          <h3>Demande de reservation</h3>
+          <p class="booking-intro">Entrez vos informations pour recevoir un devis personnalise.</p>
+
+          <div class="booking-grid">
+            <div class="form-row">
+              <label for="fullname">Nom complet</label>
+              <input type="text" id="fullname" name="fullname" required>
+              <small class="error" id="fullnameError"></small>
+            </div>
+
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+              <small class="error" id="emailError"></small>
+            </div>
+
+            <div class="form-row">
+              <label for="phone">Telephone</label>
+              <input type="text" id="phone" name="phone" required>
+              <small class="error" id="phoneError"></small>
+            </div>
+
+            <div class="form-row">
+              <label for="hotel">Hotel</label>
+              <select id="hotel" name="hotel" required>
+                <option value="">Choisir un hotel</option>
+                <option value="Hotel Carthage Palace">Hotel Carthage Palace</option>
+                <option value="Sousse Beach Resort">Sousse Beach Resort</option>
+                <option value="Sfax Premium Hotel">Sfax Premium Hotel</option>
+                <option value="Autre hotel">Autre hotel</option>
+              </select>
+              <small class="error" id="hotelError"></small>
+            </div>
+
+            <div class="form-row">
+              <label for="arrivalDate">Date d'arrivee</label>
+              <input type="date" id="arrivalDate" name="arrivalDate" required>
+              <small class="error" id="arrivalDateError"></small>
+            </div>
+
+            <div class="form-row">
+              <label for="departureDate">Date de sortie</label>
+              <input type="date" id="departureDate" name="departureDate" required>
+              <small class="error" id="departureDateError"></small>
+            </div>
+
+            <div class="form-row">
+              <label for="pension">Pension</label>
+              <select id="pension" name="pension" required>
+                <option value="">Choisir une pension</option>
+                <option value="Petit-dejeuner">Petit-dejeuner</option>
+                <option value="Demi-pension">Demi-pension</option>
+                <option value="Pension complete">Pension complete</option>
+                <option value="All inclusive">All inclusive</option>
+              </select>
+              <small class="error" id="pensionError"></small>
+            </div>
+
+            <div class="form-row">
+              <label for="peopleCount">Nombre de personnes</label>
+              <input type="number" id="peopleCount" name="peopleCount" min="1" max="12" value="2" required>
+              <small class="error" id="peopleCountError"></small>
+            </div>
+
+            <div class="form-row">
+              <label for="roomStyle">Style de chambre</label>
+              <select id="roomStyle" name="roomStyle" required>
+                <option value="">Choisir un style</option>
+                <option value="Standard">Standard</option>
+                <option value="Double">Double</option>
+                <option value="Suite">Suite</option>
+                <option value="Familiale">Familiale</option>
+                <option value="Vue mer">Vue mer</option>
+              </select>
+              <small class="error" id="roomStyleError"></small>
+            </div>
+
+          </div>
+
+          <div class="form-row">
+            <label for="message">Details supplementaires (optionnel)</label>
+            <textarea id="message" name="message" rows="5" placeholder="Exemple: budget, preferences de transport, vue souhaitee..."></textarea>
+            <small class="error" id="messageError"></small>
+          </div>
+
+          <button type="submit" class="btn booking-submit">Confirmer ma reservation</button>
+          <p id="formStatus" class="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <section>
+        <h4>Contact</h4>
+        <p>Azura Travel Tunisie</p>
+        <p>Mail: <a href="mailto:contact@azuratravel.tn">contact@azuratravel.tn</a></p>
+        <p>Service client: Lun-Sam, 8h00 - 20h00</p>
+      </section>
+      <section>
+        <h4>Nos agences</h4>
+        <ul>
+          <li>📍 Tunis Centre - Avenue Habib Bourguiba</li>
+          <li>📍 Sousse - Route Touristique</li>
+          <li>📍 Sfax - Centre Ville</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Telephones Tunisie</h4>
+        <ul>
+          <li>☎ Fixe: <a href="tel:+21671123456">+216 71 123 456</a></li>
+          <li>☎ Mobile: <a href="tel:+21620123456">+216 20 123 456</a></li>
+          <li>☎ Urgence voyage: <a href="tel:+21699111222">+216 99 111 222</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-follow">
+        <h4>Suivez-nous</h4>
+        <ul class="social-links">
+          <li><a href="#" aria-label="WhatsApp Traveltodo"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="sr-only">WhatsApp</span></a></li>
+          <li><a href="#" aria-label="Facebook Traveltodo"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span class="sr-only">Facebook</span></a></li>
+          <li><a href="#" aria-label="TikTok Traveltodo"><i class="fa-brands fa-tiktok" aria-hidden="true"></i><span class="sr-only">TikTok</span></a></li>
+          <li><a href="#" aria-label="Instagram Traveltodo"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span class="sr-only">Instagram</span></a></li>
+          <li><a href="#" aria-label="LinkedIn Traveltodo"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span class="sr-only">LinkedIn</span></a></li>
+          <li><a href="#" aria-label="YouTube Traveltodo"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span class="sr-only">YouTube</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="copyright">&copy; 2026 Azura Travel. Tous droits reserves.</p>
+  </footer>
+
+  <script src="js/form-security.js"></script>
+  <script src="js/reservation-validation.js"></script>
+  <script src="js/reservation-prefill.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azura Travel - Agence de Voyage</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav container">
+      <h1 class="logo">Azura Travel</h1>
+      <ul class="menu">
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#hotels">Hotels</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-content container">
+      <p class="tag">Voyages sur mesure</p>
+      <h2>Planifie ton prochain sejour avec une equipe locale</h2>
+      <p class="subtitle">Nous organisons des circuits, des week-ends et des lunes de miel selon ton budget.</p>
+      <a class="btn" href="reservation.html">Demander un devis</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="destinations" class="section container">
+      <h3>Destinations populaires</h3>
+      <div class="cards">
+        <article class="card">
+          <h4>Maroc</h4>
+          <p>Marrakech, desert et riads authentiques.</p>
+        </article>
+        <article class="card">
+          <h4>Turquie</h4>
+          <p>Istanbul, Cappadoce et croisiere sur le Bosphore.</p>
+        </article>
+        <article class="card">
+          <h4>Espagne</h4>
+          <p>Barcelone, Andalousie et plages mediterraneennes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="hotels" class="section container">
+      <h3>Hotels recommandes</h3>
+      <p class="hotel-intro">Une selection de sejours confortables avec petit-dejeuner inclus.</p>
+      <div class="hotel-filters" aria-label="Filtrer les hotels par ville">
+        <button class="filter-btn active" type="button" data-filter="all">Tous</button>
+        <button class="filter-btn" type="button" data-filter="Tunis">Tunis</button>
+        <button class="filter-btn" type="button" data-filter="Sousse">Sousse</button>
+        <button class="filter-btn" type="button" data-filter="Sfax">Sfax</button>
+      </div>
+      <div class="hotel-grid">
+        <article class="hotel-card" data-city="Tunis" data-url="hotel-carthage-palace.html" tabindex="0">
+          <img src="images/hotels/hotel-tunis.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80';" alt="Hotel de luxe a Tunis">
+          <div class="hotel-content">
+            <h4>Hotel Carthage Palace</h4>
+            <p>📍 Lac 1, Tunis - ★ 5 etoiles</p>
+            <ul>
+              <li>Prix: a partir de 320 TND / nuit</li>
+              <li>Services: Spa, piscine, navette aeroport</li>
+              <li>Ideal pour: sejour business et couples</li>
+            </ul>
+            <a href="reservation.html?hotel=Hotel%20Carthage%20Palace&city=Tunis" class="btn hotel-book-btn" data-hotel="Hotel Carthage Palace" data-city="Tunis">Reserver cet hotel</a>
+          </div>
+        </article>
+
+        <article class="hotel-card" data-city="Sousse" data-url="hotel-sousse-beach-resort.html" tabindex="0">
+          <img src="images/hotels/hotel-sousse.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=900&q=80';" alt="Resort en bord de mer a Sousse">
+          <div class="hotel-content">
+            <h4>Sousse Beach Resort</h4>
+            <p>📍 Route touristique, Sousse - ★ 4 etoiles</p>
+            <ul>
+              <li>Prix: a partir de 210 TND / nuit</li>
+              <li>Services: Plage privee, animation, demi-pension</li>
+              <li>Ideal pour: familles et vacances d'ete</li>
+            </ul>
+            <a href="reservation.html?hotel=Sousse%20Beach%20Resort&city=Sousse" class="btn hotel-book-btn" data-hotel="Sousse Beach Resort" data-city="Sousse">Reserver cet hotel</a>
+          </div>
+        </article>
+
+        <article class="hotel-card" data-city="Sfax" data-url="hotel-sfax-premium.html" tabindex="0">
+          <img src="images/hotels/hotel-sfax.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1455587734955-081b22074882?auto=format&fit=crop&w=900&q=80';" alt="Hotel moderne au centre de Sfax">
+          <div class="hotel-content">
+            <h4>Sfax Premium Hotel</h4>
+            <p>📍 Centre-ville, Sfax - ★ 4 etoiles</p>
+            <ul>
+              <li>Prix: a partir de 180 TND / nuit</li>
+              <li>Services: Salle de sport, wifi haut debit, parking</li>
+              <li>Ideal pour: sejours courts et professionnels</li>
+            </ul>
+            <a href="reservation.html?hotel=Sfax%20Premium%20Hotel&city=Sfax" class="btn hotel-book-btn" data-hotel="Sfax Premium Hotel" data-city="Sfax">Reserver cet hotel</a>
+          </div>
+        </article>
+      </div>
+      <p class="hotel-empty hidden" id="hotelEmpty">Aucun hotel trouve pour cette ville.</p>
+    </section>
+
+    <section id="services" class="section alt">
+      <div class="container">
+        <h3>Nos services</h3>
+        <ul class="services">
+          <li>Reservation vol + hotel</li>
+          <li>Visa et assistance administrative</li>
+          <li>Guide prive et transport local</li>
+          <li>Assurance voyage</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <section>
+        <h4>Contact</h4>
+        <p>Azura Travel Tunisie</p>
+        <p>Mail: <a href="mailto:contact@azuratravel.tn">contact@azuratravel.tn</a></p>
+        <p>Service client: Lun-Sam, 8h00 - 20h00</p>
+      </section>
+
+      <section>
+        <h4>Nos agences</h4>
+        <ul>
+          <li>📍 Tunis Centre - Avenue Habib Bourguiba</li>
+          <li>📍 Sousse - Route Touristique</li>
+          <li>📍 Sfax - Centre Ville</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Telephones Tunisie</h4>
+        <ul>
+          <li>☎ Fixe: <a href="tel:+21671123456">+216 71 123 456</a></li>
+          <li>☎ Mobile: <a href="tel:+21620123456">+216 20 123 456</a></li>
+          <li>☎ Urgence voyage: <a href="tel:+21699111222">+216 99 111 222</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-follow">
+        <h4>Suivez-nous</h4>
+        <ul class="social-links">
+          <li><a href="#" aria-label="WhatsApp Traveltodo"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="sr-only">WhatsApp</span></a></li>
+          <li><a href="#" aria-label="Facebook Traveltodo"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span class="sr-only">Facebook</span></a></li>
+          <li><a href="#" aria-label="TikTok Traveltodo"><i class="fa-brands fa-tiktok" aria-hidden="true"></i><span class="sr-only">TikTok</span></a></li>
+          <li><a href="#" aria-label="Instagram Traveltodo"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span class="sr-only">Instagram</span></a></li>
+          <li><a href="#" aria-label="LinkedIn Traveltodo"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span class="sr-only">LinkedIn</span></a></li>
+          <li><a href="#" aria-label="YouTube Traveltodo"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span class="sr-only">YouTube</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="copyright">&copy; 2026 Azura Travel. Tous droits reserves.</p>
+  </footer>
+
+  <script src="js/hotels.js"></script>
+</body>
+</html>
